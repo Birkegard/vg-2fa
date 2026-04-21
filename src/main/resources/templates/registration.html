@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Registration</title>
+</head>
+<body>
+<h2>Register new user</h2>
+<form th:action="@{/register}" th:object="${appuser}" method="post">
+
+    <label for="username">New username: </label>
+    <input id="username" type="text" th:field="*{username}" placeholder="Username..." required="required"><br/>
+
+    <label for="password">New password: </label>
+    <input id="password" type="password" th:field="*{password}" placeholder="Password..." required="required"><br/>
+
+    <label for="consent">
+        <input id="consent" type="checkbox" th:field="*{twoFactor}">
+        I want 2FA for my account
+    </label><br/>
+    <button type="submit">Register</button>
+</form>
+</body>
+</html>

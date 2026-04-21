@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>QR-code</title>
+</head>
+<body>
+<h2>QR-code for login</h2>
+<img th:src="'https://api.qrserver.com/v1/create-qr-code/?data=' + ${qrurl}"/>
+<form th:action="@{/2fa-verify}" method="post">
+    <input name="code" placeholder="6-digit code"/>
+    <button type="submit">Verify</button>
+</form>
+</body>
+</html>
